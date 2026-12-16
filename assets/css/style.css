@@ -13,9 +13,9 @@
   --color-bordeaux-dark: #4E1321;
   --color-bordeaux-soft: rgba(107, 29, 47, 0.07);
 
-  --color-camel: #A87C46;
-  --color-camel-light: #C69E68;
-  --color-camel-soft: rgba(168, 124, 70, 0.12);
+  --color-camel: #C46B2B;
+  --color-camel-light: #E89654;
+  --color-camel-soft: rgba(196, 107, 43, 0.12);
 
   /* Fonds & Surfaces */
   --bg-ivory: #FAF7F2;
@@ -201,7 +201,7 @@ p:last-child {
 .site-header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   height: 100%;
 }
 
@@ -354,35 +354,29 @@ p:last-child {
   padding: 6.5rem 0;
 }
 
-.page-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(21, 54, 42, 0.62) 0%,
-    rgba(21, 54, 42, 0.86) 100%
-  );
-  z-index: 1;
-}
-
-.page-hero--bordeaux::before {
-  background: linear-gradient(
-    180deg,
-    rgba(78, 19, 33, 0.65) 0%,
-    rgba(78, 19, 33, 0.88) 100%
-  );
-}
-
 .page-hero__content {
   position: relative;
   z-index: 2;
   max-width: 780px;
+  text-shadow: 0 1px 18px rgba(15, 18, 16, 0.55), 0 1px 3px rgba(15, 18, 16, 0.35);
+}
+
+.page-hero__content .btn-group {
+  text-shadow: none;
 }
 
 .page-hero h1 {
   color: var(--text-light);
   margin-bottom: 1rem;
+}
+
+.page-hero__headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--text-light);
+  margin-bottom: 0;
 }
 
 .page-hero__subtitle {
@@ -878,51 +872,24 @@ p:last-child {
 }
 
 /* ==========================================================================
-   Footer
+   Footer (Fin liseré éditorial)
    ========================================================================== */
 .site-footer {
-  background-color: var(--color-emerald-dark);
-  color: rgba(250, 247, 242, 0.85);
-  padding: 4.5rem 0 2.5rem;
-  border-top: 3px solid var(--color-camel);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
-  gap: 2.5rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(250, 247, 242, 0.14);
-}
-
-.footer-title {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  color: var(--color-camel-light);
-  margin-bottom: 1rem;
-}
-
-.footer-links {
-  list-style: none;
-}
-
-.footer-links li {
-  margin-bottom: 0.55rem;
-  font-size: 0.88rem;
-}
-
-.footer-links a:hover {
-  color: var(--color-camel-light);
+  background-color: var(--bg-sand);
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-hairline);
+  padding: 1.35rem 0;
 }
 
 .footer-bottom {
-  padding-top: 1.75rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.8rem;
-  color: rgba(250, 247, 242, 0.65);
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -936,12 +903,12 @@ p:last-child {
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 860px) {
+  .site-header__inner {
+    justify-content: flex-end;
+  }
   .nav-toggle {
     display: inline-block;
   }
@@ -985,4 +952,28 @@ p:last-child {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+
+/* ==========================================================================
+   Listes éditoriales aérées & Items légers (Page Coaching)
+   ========================================================================== */
+.styled-list--spacious li {
+  margin-bottom: 1.35rem;
+  line-height: 1.75;
+}
+
+.styled-list--spacious li:last-child {
+  margin-bottom: 0;
+}
+
+.topic-item {
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  border-left: 1.5px solid var(--color-camel);
+}
+
+.topic-item p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
 }
